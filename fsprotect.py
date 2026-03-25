@@ -1,9 +1,4 @@
-#!/usr/bin/env python3
-"""
-LVM Atomic Snapshotter — Pure Python
-Same logic as the C version:
-  monitor /proc/diskstats → FIFREEZE → lvcreate → FITHAW
-"""
+
 import os, sys, time, signal, subprocess, struct, fcntl
 from datetime import datetime
 
@@ -19,7 +14,7 @@ g_is_frozen: bool = False
 def signal_handler(sig, frame):
     global g_frozen_fd, g_is_frozen
     if g_is_frozen and g_frozen_fd >= 0:
-        print(f"\nsignal Caught {sig} — emergency FITHAW...")
+        print(f"\nsignal Caught {sig} — emergency thaw...")
         try:
             fcntl.ioctl(g_frozen_fd, FITHAW, 0)
             print("signal Filesystem thawed. Safe to exit.")
